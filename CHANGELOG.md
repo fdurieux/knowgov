@@ -8,6 +8,10 @@ the store port, the subject manifest format.
 Between releases, changes merged to `main` gather under `## Unreleased` on top; the release PR
 names that section with the version.
 
+## Unreleased
+
+- The published compose file runs the v0.10.1 release: `app` and `worker` pin `ghcr.io/fdurieux/knowgov:v0.10.1` by its index digest (`sha256:bf6570fe…`), where they ran v0.10.0.
+
 ## 0.10.1 — 2026-11-29
 
 0.10.1 is a patch release on the 0.10 contracts. It changes no exit code, report schema, MCP tool, prompt,
