@@ -26,6 +26,11 @@ Amendment A1's soak runs on unchanged: it started on 2026-11-28 with 0.10.0, and
 - `tools/editor_tasks.py` can place a task by its evidence where the code cannot carry a `knowgov-keys:` header: with `--place-by headers,evidence` a task also lands on each code file its key's evidence file names at least `--min-cites` times, matched by path and never by free text, and each task says what placed it. The default places by header alone, as before. Each open question's task now ends with the links to answer it, the instance's form prefilled once per verdict, the same URL `answer_link` gives. `--owner` keeps one owner unit's questionnaires (task-0379).
 - Tool pins moved with the weekly dependency proposals: bpmnlint 12.2.0, gplint 2.6.2, markdownlint-cli2 0.24.2, pyyaml 6.0.4 (a tool pin, not a record pin), the litellm image v1.111.0 and a refreshed digest of the neo4j 5.26-community image. No record pin moved.
 
+### Known limits
+
+- `tools/editor_tasks.py` refuses an output larger than the extension reads: at most 2,000 tasks, 200 task-to-file mappings, 512 KiB of task file and 64 KiB of project file, exit 2. Raise `--min-cites` or narrow with `--owner` to fit.
+- Placement is per file, never per function, and the answer is given through the instance's form, never in the editor.
+
 ## 0.10.0 — 2026-11-28
 
 0.10.0 is the first minor release after the 0.9 contract freeze. It answers who knows what from the attested
