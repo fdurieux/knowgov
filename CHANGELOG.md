@@ -8,7 +8,18 @@ the store port, the subject manifest format.
 Between releases, changes merged to `main` gather under `## Unreleased` on top; the release PR
 names that section with the version.
 
-## Unreleased
+## 0.10.1 — 2026-11-29
+
+0.10.1 is a patch release on the 0.10 contracts. It changes no exit code, report schema, MCP tool, prompt,
+`KG_*` setting, instance format or other contract in decision-0016 point 3's list, so an instance on 0.10.0
+upgrades without edits. It carries a new tool outside that list, `tools/editor_tasks.py`, with fixes and
+dependency pins. The maintainer ruled on 2026-11-29 ("(a) as advised") that such a tool may ship in a patch.
+A change to anything on point 3's list stays a minor and restarts the freeze.
+
+Amendment A1's soak runs on unchanged: it started on 2026-11-28 with 0.10.0, and 1.0.0 comes no earlier than
+2026-12-28.
+
+### Changes
 
 - The published compose file runs the v0.10.0 release: `app` and `worker` pin `ghcr.io/fdurieux/knowgov:v0.10.0` by its index digest (`sha256:49d05dbc…`), where they ran v0.9.1.
 - A new tool, `tools/editor_tasks.py`, shows an instance's open questions and captured answers beside the code they concern: it writes a Markdown task file and a project file for the maintainer's private VS Code guidance extension, one task per key, mapped to each code file whose `knowgov-keys:` header cites the key. A key no file cites is listed, never placed on a file by guess; a rejected answer is left out. It reads files only, writes its two files only, and `--check` says when they are out of date. Answers still go through the form; the view is for reading (task-0377; *Showing questions and answers beside the code* in the instance README).
