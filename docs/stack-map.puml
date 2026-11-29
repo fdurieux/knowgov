@@ -15,7 +15,7 @@ System(aris_converter, "aris2puml", "Converts ARIS process models to PlantUML di
 System(id_register, "ieam-register", "Ids, relationships and approvals, kept in git")
 System(legible_site, "Legible", "The programme's site and systemic impact model")
 System(benchmark, "Settlement benchmark", "Private repository: synthetic tasks, a hidden oracle, pre-registered studies")
-System(agent_record, "AR2", "A record per AI agent: risk tier, autonomy level")
+System(agent_record, "Agent record", "Private repository: a record per AI agent, its risk tier and autonomy level")
 
 System_Ext(systems_of_record, "Systems of record", "ARIS, Archi, the data model")
 System_Ext(aris_architect, "ARIS Architect", "Process models (EPC)")
@@ -32,7 +32,7 @@ Rel(aris_converter, pumllint_tool, "Sends diagrams to lint and a trace manifest 
 Rel(id_register, pumllint_tool, "Lists its ids for trace coverage by", "convention")
 Rel(aris_converter, id_register, "Carries the CAP- and PROC- id prefixes of", "convention")
 Rel(benchmark, knowgov_hub, "Benchmarks the stack around", "convention")
-Rel(knowgov_hub, agent_record, "Has two agents recorded in a dry run of", "convention")
+Rel(knowgov_hub, agent_record, "Is recorded as an agent in", "convention")
 
 Rel(systems_of_record, id_register, "Send dated exports to", "surroundings")
 Rel(aris_architect, aris_converter, "Exports EPCs as JSON or EPML to", "surroundings")
