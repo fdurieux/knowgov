@@ -6,7 +6,7 @@ title: >-
   SWOT, candidates
 type: specification
 created_date: '2026-11-29T14:50:00Z'
-updated_date: '2026-11-29T14:50:00Z'
+updated_date: '2026-11-29T15:12:00Z'
 tags:
   - canvas
   - swot
@@ -15,7 +15,7 @@ tags:
   - positioning
   - gate
 ---
-*2026-11-29. Maintainer register. A study, not a decision. Trigger: the maintainer's request of this date to read and investigate an external assistant's assessment of José Crespo's article against knowgov, ieam-register and AR², "incl. swot, fit/gap, opportunity", then "write this up as an evaluation doc in knowgov". Read at: knowgov `36ad5fb`, ieam-register `756be61`, ar2 `23b7820`, pumllint `cc45435`, aris2puml `e565b02`, agentbench-lab `4197289`. The article was read from text the maintainer pasted (its site refuses automated readers), so its figures and its YAML, which are images, were not seen. The assessment is not reproduced here. Nothing was run for this study: every count below is read from the record, and every statement about what the gate would do on new input is a reading of the code, marked as such.*
+*2026-11-29. Maintainer register. A study, not a decision. Trigger: the maintainer's request of this date to read and investigate an external assistant's assessment of José Crespo's article against knowgov, ieam-register and AR², "incl. swot, fit/gap, opportunity", then "write this up as an evaluation doc in knowgov". Read at: knowgov `36ad5fb`, ieam-register `756be61`, ar2 `23b7820`, pumllint `cc45435`, aris2puml `e565b02`, agentbench-lab `4197289`. The article was read from text the maintainer pasted (its site refuses automated readers), so its figures and its YAML, which are images, were not seen. The assessment is not reproduced here. No model was called for this study: every count in §1 to §6 is read from the record, and every statement there about what the gate would do on new input is a reading of the code, marked as such. §7 adds one deterministic run, C1, made the same day on a scratch copy.*
 
 ## Verdict
 
@@ -52,7 +52,7 @@ The article and the record's verdicts carry the same date, 2026-10-30. Neither c
 | S3: `accept_boundary_41` failed in 4 of 5 G runs and 5 of 5 B runs | X3 | Holds |
 | S4: all five B builds passed the suite, a precedence invented in four | X4 | Holds: 11 of 11 five times; flagged 0 of 5 by keyword, 4 of 5 by reading |
 | S6: four assertions invalidated, the earlier output suspect | D3, X6 | Holds: `P2|surcharge`, `P2|threshold`, `P3|order`, `worked_example|price`; `derived:S1:G:run1` |
-| Same-key comparison cannot tell a contradiction from two contexts | `rules.compatible`, `rules.r_conflict` | Holds, by reading |
+| Same-key comparison cannot tell a contradiction from two contexts | `rules.compatible`, `rules.r_conflict` | Holds, by reading, and by §7's run |
 | `u-3f9c21` cites `CAP-0003`, Screen a shipper | ieam-register `exports/agent_registry/2026-11-27/MANIFEST.toml`, `capabilities/CAP-0003.toml` | Holds. The export is a hand-written synthetic fixture and says so |
 | `S-accept|max` maps to `CAP-0003`, `PROC-0003`, `APP-0004`, `ENT-0005`, owner `ORG-0001`; the capability is `ORG-0002`'s | `subjects/cargo_quote/register_map.toml`, the register's organisation nodes | Holds. Both units are stand-ins, and the map is "the demo's reading": the register carries none |
 | The register accepts usage-to-capability references | ieam-register decision 0023, approved 2026-11-27 | Holds, as a warning-level check. On AR²'s side the matching backlog row is still "proposed" |
@@ -76,7 +76,7 @@ Three things the record says that the assessment does not:
 | Refuse a missing rule | `gate` BLOCKED; S2 | Measured |
 | Refuse a contradiction | R-CONFLICT, `gate` BLOCKED; S4 | Measured |
 | Resolve an ambiguous rule | R-VAGUE, `gate` QUALIFIED; S3 | Measured, and weak (§2, items 2 and 3) |
-| **Decide which rule applies in a context** | Nothing. One key, one value | **Gap** |
+| **Decide which rule applies in a context** | Nothing. One key, one value | **Gap**, shown in §7 |
 | A rule that survives every context | Nothing explicit. A key shared by all is merely one key | Gap, following from the one above |
 | Stop when the context is unknown | Nothing: there is no context to be unknown | Gap, the same |
 | Independent verification | The 11-scenario suite, run apart from both arms; execution evidence bound to digests | Present |
@@ -108,7 +108,7 @@ The article assumes one developer directing agents under one design. The setting
 
 None is decided. Each would need its own decision or task.
 
-- **C1, a reading spike, no harness change.** Express contract B on a patched kit two ways, as a second value under `S-accept|max` and as a second key, and record what `r_conflict` and `gate` return for each. It settles whether the existing subject configuration can carry applicability by naming alone, and what that cannot say (an unknown contract).
+- **C1, a reading spike, no harness change. Run 2026-11-29, §7: naming does not carry applicability, and on this subject it needs a mapper change.** Express contract B on a patched kit two ways, as a second value under `S-accept|max` and as a second key, and record what `r_conflict` and `gate` return for each. It settles whether the existing subject configuration can carry applicability by naming alone, and what that cannot say (an unknown contract).
 - **C2, a pre-registered wave.** Contract A as today (accept through 41, review from 42); contract B accepting through 39, review from 40; the outage rule common to both. Cells: both approved, the contract unidentified, B changed alone, the shared rule changed. Expected outcomes frozen first, with the run count, which five a cell does not settle. The record and the kit stay in pumllint and are vendored here, as now.
 - **C3, nothing to build on the register side.** The export, decision 0023 and the impact walk suffice to list candidate usages. The link from a usage to the rule revision it was evaluated against belongs in AR²'s evaluation evidence, not here and not in the register.
 - **C4, park.** A general overlap or completeness rule over applicability. In C2 an overlap is one planted, enumerated cell.
@@ -118,6 +118,27 @@ None is decided. Each would need its own decision or task.
 ## 6. What would reopen this
 
 - The article's author, or anyone, publishing a measured comparison of the method.
-- C1 showing that naming carries applicability, which shrinks C2 to the unknown-contract cell.
 - AR² adopting its proposed capability-citation row, or naming a rule revision in its evaluation evidence.
 - A second model or a second subject repeating S2 to S4.
+
+## 7. C1 measured, 2026-11-29
+
+Run on a scratch copy of `36ad5fb`, `KG_STORE=rdflib`, `KG_CLOCK=pinned`, `harness/run.py --deterministic`, the record's pins (rdflib 7.6.0, pyshacl 0.40.2, pumllint 0.35.0). No arm, no model call, nothing committed: the scenarios, the plants and the mapper change below exist only in that copy. Contract B: accept `risk_index <= 39`, review `40 <= risk_index <= 66`, refuse unchanged. Baseline, S1 unmodified in the same copy: PROCEED, 145 assertions, 111 approved, 0 `contradicts`; S4: BLOCKED on `QuoteAPI|on_screening_outage`, as the record.
+
+| Cell | Contract B written as | Result |
+|---|---|---|
+| a | a second `## DT-S` section in `contract/decision_table.md` | **Refused at the load.** `DocumentUnreadable`: the three locators `DT-S/row/accept`, `review`, `refuse` appear twice (`extract.duplicate_locators`) |
+| b | its own document under the same mapper, so the same keys | **BLOCKED.** `S-accept|max` and `S-review|min` disputed; six conflict gaps, the new document against each of the decision table, the DMN and the sequence diagram on both keys; `contradicts` 6, 8 assertions disputed |
+| c | its own document, its own keys (`S-acceptB|max`, `S-reviewB|min`), the task class unchanged | **PROCEED**, word for word S1's verdict: 36 required keys, none flagged. 13 more assertions held, all proposed; the gate reads none of them |
+| d | as c, the two keys added to `[tasks.codegen] keys` | **QUALIFIED.** The two keys below verified, at `proposed`; contract A's keys approved as before; no conflict |
+
+Readings:
+
+1. **Same key, two approved values is a contradiction today**, whichever way it is written: refused as a duplicated row in one document, disputed across two. §3's gap, run.
+2. **A second key passes and settles nothing.** In c the gate's answer is S1's. In d it is the same QUALIFIED that S3 ended on, where the boundary failed in 4 of 5 governed runs.
+3. **Naming is not available to the existing subject configuration.** `extract_decision_table` matches the rows `accept`, `review` and `refuse` and nothing else; c and d needed its row pattern widened by a suffix, two lines, in the scratch copy. A subject on the generic mappers may differ; not tried.
+4. **Nothing can ask which contract a task is under.** `gate_cli` takes a subject, a scenario, a task class, a stage and a date. In no cell is there a place for the answer, so the unknown-contract cell of C2 cannot be expressed at all.
+
+Not run: d with contract B's keys verified and approved. By the gate's rule it would read PROCEED with 41 and 39 both in the bundle and nothing to choose between them; that is a reading, not a result. No arm was run on any cell, so nothing here says what a model does with either bundle.
+
+Consequence for §5: C1 does not shrink C2. C2 needs applicability as a term of the key model or of the task, which is a contract change and a decision, not a subject edit.
