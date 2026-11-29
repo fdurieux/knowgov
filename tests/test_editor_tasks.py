@@ -269,3 +269,130 @@ def test_a_task_number_follows_the_subject_and_key_alone():
         assert editor_tasks.numbers([("s", "b"), ("s", "a"), ("s", "c")]) == {("s", "a"): "99999999", ("s", "b"): "00000000", ("s", "c"): "00000001"}
     finally:
         editor_tasks._number = old
+
+
+# ---- task-0379: placement by the evidence's path tokens, the answer link, one owner's questionnaires
+
+EVIDENCE = """# quote|insurance
+
+The rule is applied in `quote.py` and again in ./quote.py. See
+https://github.com/example-org/example-instance/blob/0123abc/code/quote.py#L3-L9 for the call.
+The rates come from pricing/rates.py; rates.py rounds them. A quote in prose names no file, nor does quote.pyc,
+my_quote.py or legacy/tables.py. tables.py is two files' name, so it names neither.
+"""
+
+
+def _evidence_probe(td: str) -> tuple[Path, Path]:
+    """The probe with three more code files and an evidence file naming two of them: quote.py three times (bare, with
+    ./ and in a link), pricing/rates.py twice (by path and by its name alone), and a name two files share."""
+    inst, subject = _probe_copy(td)
+    for rel in ("pricing/rates.py", "pricing/tables.py", "legacy/old/tables.py"):
+        (inst / "code" / rel).parent.mkdir(parents=True, exist_ok=True)
+        (inst / "code" / rel).write_text('"""A synthetic code file with no citation header."""\n', encoding="utf-8")
+    (inst / "questions" / "evidence" / "knowledge_probe" / "quote%7Cinsurance.md").write_text(EVIDENCE, encoding="utf-8")
+    return inst, subject
+
+
+def _with(inst: Path, subject: Path, place_by=("headers",), min_cites=1, owner=None) -> dict:
+    with _Env(subject, inst):
+        return editor_tasks.build(str(inst), inst.resolve(), B, P, None, place_by, min_cites, owner)
+
+
+def _files_of(rep: dict, key: str) -> dict[str, tuple[bool, int]]:
+    return {p["file"]: (p["header"], p["evidence"]) for p in rep["placed"]["knowledge_probe", key]}
+
+
+def test_a_file_is_named_by_a_path_token_never_by_free_text():
+    files = ["quote.py", "pricing/rates.py", "pricing/tables.py", "legacy/old/tables.py"]
+    assert editor_tasks.named(EVIDENCE, files) == {"quote.py": 3, "pricing/rates.py": 2}
+    assert editor_tasks.named("old/tables.py, then legacy/old/tables.py. And Pricing/Rates.py", files) == {"legacy/old/tables.py": 2}
+    assert editor_tasks.named("a/quote.py b/c/pricing/rates.py xquote.py quote.py.bak", files) == {"quote.py": 1, "pricing/rates.py": 1}
+    assert editor_tasks.named("quote.py", []) == {}
+
+
+def test_evidence_places_a_task_on_the_files_it_names_at_the_threshold_and_says_what_placed_it():
+    with tempfile.TemporaryDirectory() as td:
+        inst, subject = _evidence_probe(td)
+        one = _with(inst, subject, ("headers", "evidence"), 1)
+        assert _files_of(one, "quote|insurance") == {"pricing/rates.py": (False, 2), "quote.py": (False, 3)}
+        assert _files_of(one, "rate|rounding") == {"quote.py": (True, 1)}   # cited by the header and named once by its evidence
+        tasks = _tasks(one["files"][B])
+        [insurance] = [b for b in tasks.values() if "**Key:** quote|insurance," in b]
+        assert "**Code:** code/pricing/rates.py (evidence, named 2 times), code/quote.py (evidence, named 3 times)" in insurance
+        [rounding] = [b for b in tasks.values() if "**Key:** rate|rounding," in b]
+        assert "**Code:** code/quote.py (header; evidence, named 1 time)" in rounding
+        [currency] = [b for b in tasks.values() if "**Key:** quote|currency," in b]
+        assert "**Code:** code/quote.py (header)" in currency   # no evidence file for it: the header alone
+        topics = {(t["task"], t["file"]) for t in json.loads(one["files"][P])["topics"]}
+        [tid] = [t for t, b in tasks.items() if "**Key:** quote|insurance," in b]
+        assert {(tid, "code/pricing/rates.py"), (tid, "code/quote.py")} <= topics and one["by"] == {"header": 2, "evidence": 2}
+        assert "- placed by a header: 2; by the evidence: 2" in one["files"][B]
+        three = _with(inst, subject, ("headers", "evidence"), 3)
+        assert _files_of(three, "quote|insurance") == {"quote.py": (False, 3)}
+        four = _with(inst, subject, ("headers", "evidence"), 4)
+        assert _files_of(four, "quote|insurance") == {} and "quote|insurance" in [u["key"] for u in four["uncited"]]
+        assert "cited by no header and named too seldom by its evidence, so on none: quote|insurance" in four["files"][B]
+        only = _with(inst, subject, ("evidence",), 1)   # headers not asked: the header places nothing
+        assert _files_of(only, "rate|rounding") == {"quote.py": (False, 1)} and _files_of(only, "quote|currency") == {} and _files_of(only, "quote|insurance") == _files_of(one, "quote|insurance")
+
+
+def test_the_default_places_by_header_alone_whatever_the_evidence_names():
+    with tempfile.TemporaryDirectory() as td:
+        inst, subject = _evidence_probe(td)
+        rep = _with(inst, subject)
+        assert _files_of(rep, "quote|insurance") == {} and rep["by"] is None
+        assert sorted(t["file"] for t in json.loads(rep["files"][P])["topics"]) == ["code/quote.py", "code/quote.py"]
+        text = rep["files"][B]
+        assert "(header)" not in text and "(evidence" not in text and "placed by a header" not in text
+        assert "- cited in no code file, so on none: quote|insurance" in text
+    assert _jef()["by"] is None   # and the checked-in J-F output is the default's
+
+
+def test_a_bad_place_by_or_threshold_is_refused():
+    for place_by, n in ((("headers", "guess"), 1), ((), 1), (("evidence",), 0)):
+        try:
+            _with(PROBE, PROBE_SUBJECT, place_by, n)
+        except editor_tasks.CannotRun as e:
+            assert "--place-by" in str(e), e
+        else:
+            raise AssertionError((place_by, n))
+
+
+def test_each_open_question_carries_answer_links_equal_to_answer_links_own():
+    import questions
+    from subject import Subject
+    for inst, subject, sid in ((JEF, JEF_SUBJECT, "jef_data_load"), (PROBE, PROBE_SUBJECT, "knowledge_probe")):
+        with _Env(subject, inst):
+            rep = editor_tasks.build(str(inst), inst.resolve(), B, P, "code")
+            cfg = questions.config(str(inst))
+            tasks = _tasks(rep["files"][B])
+            asked = [b for t, b in tasks.items() if t.startswith("KQ-")]
+            assert asked and not [n for n in rep["notes"] if "no answer link" in n]
+            for block in asked:
+                key = block.split("**Key:** ", 1)[1].split(",", 1)[0]
+                owner = block.split("owner unit ", 1)[1].split(",", 1)[0]
+                scenario = block.split(", scenario ", 1)[1].split(",", 1)[0]
+                for verdict in questions.VERDICTS:
+                    want = questions.link(key, verdict, "", Subject(subject), str(inst), scenario=scenario, owner=owner)
+                    assert f"  - **Answer ({cfg['verdicts'][verdict]}):** {want['url']}" in block.splitlines(), (key, verdict)
+            answered = [b for t, b in tasks.items() if t.startswith("KA-")]
+            assert not [b for b in answered if "**Answer" in b]   # a captured answer is read, not answered again
+
+
+def test_an_item_no_link_can_be_computed_for_is_written_without_one_and_the_run_says_why():
+    with tempfile.TemporaryDirectory() as td:
+        inst, subject = _probe_copy(td)
+        (inst / ".github" / "ISSUE_TEMPLATE" / "answer.yml").unlink()
+        rep = _with(inst, subject)
+        assert "**Answer" not in rep["files"][B] and rep["questions"] == 2
+        [note] = [n for n in rep["notes"] if n.startswith("no answer link: ")]
+        assert "answer.yml" in note and f"note: {note}" in editor_tasks.render(rep)
+
+
+def test_owner_keeps_one_units_questionnaires():
+    rep = _with(PROBE, PROBE_SUBJECT, owner="ORG-0001")
+    tasks = _tasks(rep["files"][B])
+    asked = [b for t, b in tasks.items() if t.startswith("KQ-")]
+    assert len(asked) == 1 and "owner unit ORG-0001" in asked[0] and "**Key:** rate|rounding," in asked[0]
+    assert rep["answers"] == 2   # the captured answers are not the unit's questionnaires: all are still shown
+    assert _with(PROBE, PROBE_SUBJECT, owner="ORG-9999")["questions"] == 0

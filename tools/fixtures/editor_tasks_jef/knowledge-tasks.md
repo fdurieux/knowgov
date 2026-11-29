@@ -12,6 +12,10 @@ instance's answer form, never in this file: it is rewritten on every run.
   - **Asked of:** owner unit ORG-0003, scenario D3, level proposed, in questions/questionnaire-jef_data_load-D3-ORG-0003.toml (2026-11-29)
   - **Hint:** For JDL-047, what is the value of statement? Give it as the documents would state it.
   - **Held when asked:** When a series is adjusted, each of open, high, low and close shall be set to its `*_raw` value divided by the row's factor (float32 division), and `cumulative_split_factor` shall be set to the factor. (proposed, extracted, requirements.json)
+  - **Answer (Right as stated):** https://github.com/example-org/example-instance/issues/new?template=answer.yml&title=Answer%3A%20JDL-047%7Cstatement%20%28jef_data_load%29&key=JDL-047%7Cstatement&subject=jef_data_load&scenario=D3&owner_unit=ORG-0003&evidence=https%3A%2F%2Fgithub.com%2Fexample-org%2Fexample-instance%2Fblob%2Fmain%2Fquestions%2Fevidence%2Fjef_data_load%2FJDL-047%25257Cstatement.md&verdict=Right%20as%20stated
+  - **Answer (Right with a correction):** https://github.com/example-org/example-instance/issues/new?template=answer.yml&title=Answer%3A%20JDL-047%7Cstatement%20%28jef_data_load%29&key=JDL-047%7Cstatement&subject=jef_data_load&scenario=D3&owner_unit=ORG-0003&evidence=https%3A%2F%2Fgithub.com%2Fexample-org%2Fexample-instance%2Fblob%2Fmain%2Fquestions%2Fevidence%2Fjef_data_load%2FJDL-047%25257Cstatement.md&verdict=Right%20with%20a%20correction
+  - **Answer (Wrong):** https://github.com/example-org/example-instance/issues/new?template=answer.yml&title=Answer%3A%20JDL-047%7Cstatement%20%28jef_data_load%29&key=JDL-047%7Cstatement&subject=jef_data_load&scenario=D3&owner_unit=ORG-0003&evidence=https%3A%2F%2Fgithub.com%2Fexample-org%2Fexample-instance%2Fblob%2Fmain%2Fquestions%2Fevidence%2Fjef_data_load%2FJDL-047%25257Cstatement.md&verdict=Wrong
+  - **Answer (I don't know):** https://github.com/example-org/example-instance/issues/new?template=answer.yml&title=Answer%3A%20JDL-047%7Cstatement%20%28jef_data_load%29&key=JDL-047%7Cstatement&subject=jef_data_load&scenario=D3&owner_unit=ORG-0003&evidence=https%3A%2F%2Fgithub.com%2Fexample-org%2Fexample-instance%2Fblob%2Fmain%2Fquestions%2Fevidence%2Fjef_data_load%2FJDL-047%25257Cstatement.md&verdict=I%20don%27t%20know
   - **Evidence:** questions/evidence/jef_data_load/JDL-047%7Cstatement.md
   - **Code:** code/jef/data/store.py
 - [ ] [KQ-24819864] JDL-057|statement: an open question (jef_data_load)
@@ -19,30 +23,50 @@ instance's answer form, never in this file: it is rewritten on every run.
   - **Asked of:** owner unit ORG-0003, scenario D3, level proposed, in questions/questionnaire-jef_data_load-D3-ORG-0003.toml (2026-11-29)
   - **Hint:** For JDL-057, what is the value of statement? Give it as the documents would state it.
   - **Held when asked:** The market-data store shall keep each series under `{store}/marketdata/exchange={exchange tag}/symbol={symbol}/` with one Parquet file per calendar year of the UTC session date at `year={YYYY}/data.parquet` (snappy compression), and a lock file `.lock` in the symbol directory created on the first write. (proposed, extracted, requirements.json)
+  - **Answer (Right as stated):** https://github.com/example-org/example-instance/issues/new?template=answer.yml&title=Answer%3A%20JDL-057%7Cstatement%20%28jef_data_load%29&key=JDL-057%7Cstatement&subject=jef_data_load&scenario=D3&owner_unit=ORG-0003&verdict=Right%20as%20stated
+  - **Answer (Right with a correction):** https://github.com/example-org/example-instance/issues/new?template=answer.yml&title=Answer%3A%20JDL-057%7Cstatement%20%28jef_data_load%29&key=JDL-057%7Cstatement&subject=jef_data_load&scenario=D3&owner_unit=ORG-0003&verdict=Right%20with%20a%20correction
+  - **Answer (Wrong):** https://github.com/example-org/example-instance/issues/new?template=answer.yml&title=Answer%3A%20JDL-057%7Cstatement%20%28jef_data_load%29&key=JDL-057%7Cstatement&subject=jef_data_load&scenario=D3&owner_unit=ORG-0003&verdict=Wrong
+  - **Answer (I don't know):** https://github.com/example-org/example-instance/issues/new?template=answer.yml&title=Answer%3A%20JDL-057%7Cstatement%20%28jef_data_load%29&key=JDL-057%7Cstatement&subject=jef_data_load&scenario=D3&owner_unit=ORG-0003&verdict=I%20don%27t%20know
   - **Code:** code/jef/data/store.py
 - [ ] [KQ-38748189] JDL-072|statement: an open question (jef_data_load)
   - **Key:** JDL-072|statement, subject jef_data_load
   - **Asked of:** owner unit ORG-0003, scenario D3, level proposed, in questions/questionnaire-jef_data_load-D3-ORG-0003.toml (2026-11-29)
   - **Hint:** For JDL-072, what is the value of statement? Give it as the documents would state it.
   - **Held when asked:** The exported Volume column shall be int32 when the series is non-empty and every volume is finite and integral, and float64 (values unchanged) otherwise - a single non-integral or NaN volume makes the whole column float64. (proposed, extracted, requirements.json)
+  - **Answer (Right as stated):** https://github.com/example-org/example-instance/issues/new?template=answer.yml&title=Answer%3A%20JDL-072%7Cstatement%20%28jef_data_load%29&key=JDL-072%7Cstatement&subject=jef_data_load&scenario=D3&owner_unit=ORG-0003&verdict=Right%20as%20stated
+  - **Answer (Right with a correction):** https://github.com/example-org/example-instance/issues/new?template=answer.yml&title=Answer%3A%20JDL-072%7Cstatement%20%28jef_data_load%29&key=JDL-072%7Cstatement&subject=jef_data_load&scenario=D3&owner_unit=ORG-0003&verdict=Right%20with%20a%20correction
+  - **Answer (Wrong):** https://github.com/example-org/example-instance/issues/new?template=answer.yml&title=Answer%3A%20JDL-072%7Cstatement%20%28jef_data_load%29&key=JDL-072%7Cstatement&subject=jef_data_load&scenario=D3&owner_unit=ORG-0003&verdict=Wrong
+  - **Answer (I don't know):** https://github.com/example-org/example-instance/issues/new?template=answer.yml&title=Answer%3A%20JDL-072%7Cstatement%20%28jef_data_load%29&key=JDL-072%7Cstatement&subject=jef_data_load&scenario=D3&owner_unit=ORG-0003&verdict=I%20don%27t%20know
   - **Code:** code/jef/data/cli.py
 - [ ] [KQ-32888511] JDL-075|statement: an open question (jef_data_load)
   - **Key:** JDL-075|statement, subject jef_data_load
   - **Asked of:** owner unit ORG-0003, scenario D3, level proposed, in questions/questionnaire-jef_data_load-D3-ORG-0003.toml (2026-11-29)
   - **Hint:** For JDL-075, what is the value of statement? Give it as the documents would state it.
   - **Held when asked:** When `export` writes its CSV, it shall write the frame with a header line and no index column, floats in shortest round-trip form (e.g. `19.849523544311523`, `100000.0`), int32 volumes as integers. (proposed, extracted, requirements.json)
+  - **Answer (Right as stated):** https://github.com/example-org/example-instance/issues/new?template=answer.yml&title=Answer%3A%20JDL-075%7Cstatement%20%28jef_data_load%29&key=JDL-075%7Cstatement&subject=jef_data_load&scenario=D3&owner_unit=ORG-0003&verdict=Right%20as%20stated
+  - **Answer (Right with a correction):** https://github.com/example-org/example-instance/issues/new?template=answer.yml&title=Answer%3A%20JDL-075%7Cstatement%20%28jef_data_load%29&key=JDL-075%7Cstatement&subject=jef_data_load&scenario=D3&owner_unit=ORG-0003&verdict=Right%20with%20a%20correction
+  - **Answer (Wrong):** https://github.com/example-org/example-instance/issues/new?template=answer.yml&title=Answer%3A%20JDL-075%7Cstatement%20%28jef_data_load%29&key=JDL-075%7Cstatement&subject=jef_data_load&scenario=D3&owner_unit=ORG-0003&verdict=Wrong
+  - **Answer (I don't know):** https://github.com/example-org/example-instance/issues/new?template=answer.yml&title=Answer%3A%20JDL-075%7Cstatement%20%28jef_data_load%29&key=JDL-075%7Cstatement&subject=jef_data_load&scenario=D3&owner_unit=ORG-0003&verdict=I%20don%27t%20know
   - **Code:** cited in no code file
 - [ ] [KQ-57236468] JDL-137|statement: an open question (jef_data_load)
   - **Key:** JDL-137|statement, subject jef_data_load
   - **Asked of:** owner unit ORG-0003, scenario D3, level proposed, in questions/questionnaire-jef_data_load-D3-ORG-0003.toml (2026-11-29)
   - **Hint:** For JDL-137, what is the value of statement? Give it as the documents would state it.
   - **Held when asked:** `import-csv --csv F --symbol S [--exchange yahoo] --asset-type {crypto,etf,stock} [--currency USD] [--store data]` shall import per JDL-070 into `exchange/symbol` and print `{csv}: {rows} row(s) -> {store}/marketdata/exchange={exchange}/symbol={symbol}/ (price_basis=split_adjusted)` and exit 0; `--asset-type` is required. (proposed, extracted, requirements.json)
+  - **Answer (Right as stated):** https://github.com/example-org/example-instance/issues/new?template=answer.yml&title=Answer%3A%20JDL-137%7Cstatement%20%28jef_data_load%29&key=JDL-137%7Cstatement&subject=jef_data_load&scenario=D3&owner_unit=ORG-0003&verdict=Right%20as%20stated
+  - **Answer (Right with a correction):** https://github.com/example-org/example-instance/issues/new?template=answer.yml&title=Answer%3A%20JDL-137%7Cstatement%20%28jef_data_load%29&key=JDL-137%7Cstatement&subject=jef_data_load&scenario=D3&owner_unit=ORG-0003&verdict=Right%20with%20a%20correction
+  - **Answer (Wrong):** https://github.com/example-org/example-instance/issues/new?template=answer.yml&title=Answer%3A%20JDL-137%7Cstatement%20%28jef_data_load%29&key=JDL-137%7Cstatement&subject=jef_data_load&scenario=D3&owner_unit=ORG-0003&verdict=Wrong
+  - **Answer (I don't know):** https://github.com/example-org/example-instance/issues/new?template=answer.yml&title=Answer%3A%20JDL-137%7Cstatement%20%28jef_data_load%29&key=JDL-137%7Cstatement&subject=jef_data_load&scenario=D3&owner_unit=ORG-0003&verdict=I%20don%27t%20know
   - **Code:** code/jef/data/cli.py
 - [ ] [KQ-27312017] JDL-141|statement: an open question (jef_data_load)
   - **Key:** JDL-141|statement, subject jef_data_load
   - **Asked of:** owner unit ORG-0003, scenario D3, level proposed, in questions/questionnaire-jef_data_load-D3-ORG-0003.toml (2026-11-29)
   - **Hint:** For JDL-141, what is the value of statement? Give it as the documents would state it.
   - **Held when asked:** `load --symbol S [--store data] [--from D] [--to D] [--asset-type T] [--currency USD] [--base-url URL]` shall construct the EODHD collector first (a missing key fails with a traceback, exit 1), normalise S, resolve the declaration per JDL-142, fetch from `--from` or else the day after the latest stored session (whole history when empty) up to `--to`, store the bars in APPEND mode into exchange tag `eodhd` (stored rows win over incoming rows on equal timestamps, only the incoming bars' years are rewritten; raw basis: with the stored splits and EODHD volume raw-ization), re-adjust a raw series that received bars or already had rows, and print `{S as given}: {n incoming bars} bar(s) ingested -> {store}/marketdata/`. (proposed, extracted, requirements.json)
+  - **Answer (Right as stated):** https://github.com/example-org/example-instance/issues/new?template=answer.yml&title=Answer%3A%20JDL-141%7Cstatement%20%28jef_data_load%29&key=JDL-141%7Cstatement&subject=jef_data_load&scenario=D3&owner_unit=ORG-0003&verdict=Right%20as%20stated
+  - **Answer (Right with a correction):** https://github.com/example-org/example-instance/issues/new?template=answer.yml&title=Answer%3A%20JDL-141%7Cstatement%20%28jef_data_load%29&key=JDL-141%7Cstatement&subject=jef_data_load&scenario=D3&owner_unit=ORG-0003&verdict=Right%20with%20a%20correction
+  - **Answer (Wrong):** https://github.com/example-org/example-instance/issues/new?template=answer.yml&title=Answer%3A%20JDL-141%7Cstatement%20%28jef_data_load%29&key=JDL-141%7Cstatement&subject=jef_data_load&scenario=D3&owner_unit=ORG-0003&verdict=Wrong
+  - **Answer (I don't know):** https://github.com/example-org/example-instance/issues/new?template=answer.yml&title=Answer%3A%20JDL-141%7Cstatement%20%28jef_data_load%29&key=JDL-141%7Cstatement&subject=jef_data_load&scenario=D3&owner_unit=ORG-0003&verdict=I%20don%27t%20know
   - **Code:** code/jef/data/cli.py
 
 ## Captured answers

@@ -1186,7 +1186,10 @@ pipeline: it tells you the files no longer match what the instance holds, withou
 Each task is one of two kinds.
 
 - **An open question** names the key, the unit it is asked of, the question, what the store held when
-  it was asked, and the evidence file your instance generated for it, when there is one.
+  it was asked, and the evidence file your instance generated for it, when there is one. It ends with
+  the links to answer it: your answer form, already filled in for this question, once per verdict
+  (right as stated, right with a correction, wrong, I don't know). They are the links `answer_link`
+  gives, so opening one and submitting the issue is the whole answer.
 - **A captured answer** gives each answer word for word, with the handle that gave it, the date, its
   note and its capture file. It says whether a review approved it or it is still *proposed*. An answer
   a review rejected is left out, and so is a "nobody knows" that a review has closed; the tool counts
@@ -1196,6 +1199,19 @@ A task lands on a code file only when that file's header cites the task's key, w
 `knowgov-keys:` line described under *Hand-written code: citing the keys it rests on*. The tool never
 guesses a file. A key that no file cites is still written as a task, so a developer can find it in the
 list, and it is named in the file's summary and in what the command prints.
+
+Some code cannot carry that header: generated files, a frozen experiment, a colleague's or a supplier's
+code. For that case the evidence can place the task instead. Add `--place-by headers,evidence` and a
+task also lands on every code file that its key's evidence file names, at least `--min-cites` times
+(once, unless you say otherwise). "Names" is strict: the evidence must contain the file's path, a longer
+path or link ending in it, or the end of that path where only one of your code files has it, such as
+`rates.py` for `pricing/rates.py`. A file name that two code files share places nothing, and neither does a
+word in a sentence. Only files your `code_map.toml` counts as code are considered. Each task then says
+what put it on each file, the header or the evidence with the number of times, and the summary counts
+both. A higher `--min-cites` keeps a task on the files its evidence dwells on and off those it mentions
+in passing; run it at two or three values and read the summary before you choose. Without the option
+nothing changes: only headers place a task. `--owner <unit>` keeps one owner unit's questionnaires,
+which is how you stay under the extension's limits below when an instance holds several.
 
 To point the extension at the files:
 
@@ -1208,8 +1224,8 @@ To point the extension at the files:
    generate them in the pipeline, as you prefer; `--check` holds a committed copy current.
 
 Three things to know. The two files are rewritten on every run, so nobody edits them, and the tool
-refuses to overwrite a file of that name that it did not write. The view is for reading: a person
-still answers through the form (*Questions and the answer form*, below), and nothing typed in the
+refuses to overwrite a file of that name that it did not write. A person still answers through the
+form (*Questions and the answer form*, below), by one of the task's links, and nothing typed in the
 editor reaches knowgov. And the extension reads at most 200 task-to-file rows and 2,000 tasks, so the
 tool refuses a larger output and asks you to narrow `KG_SUBJECTS`.
 

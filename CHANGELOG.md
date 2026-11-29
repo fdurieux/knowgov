@@ -12,6 +12,7 @@ names that section with the version.
 
 - The published compose file runs the v0.10.0 release: `app` and `worker` pin `ghcr.io/fdurieux/knowgov:v0.10.0` by its index digest (`sha256:49d05dbc…`), where they ran v0.9.1.
 - A new tool, `tools/editor_tasks.py`, shows an instance's open questions and captured answers beside the code they concern: it writes a Markdown task file and a project file for the maintainer's private VS Code guidance extension, one task per key, mapped to each code file whose `knowgov-keys:` header cites the key. A key no file cites is listed, never placed on a file by guess; a rejected answer is left out. It reads files only, writes its two files only, and `--check` says when they are out of date. Answers still go through the form; the view is for reading (task-0377; *Showing questions and answers beside the code* in the instance README).
+- `tools/editor_tasks.py` can place a task by its evidence where the code cannot carry a `knowgov-keys:` header: with `--place-by headers,evidence` a task also lands on each code file its key's evidence file names at least `--min-cites` times, matched by path and never by free text, and each task says what placed it. The default places by header alone, as before. Each open question's task now ends with the links to answer it, the instance's form prefilled once per verdict, the same URL `answer_link` gives. `--owner` keeps one owner unit's questionnaires (task-0379).
 
 ## 0.10.0 — 2026-11-28
 

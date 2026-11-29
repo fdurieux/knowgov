@@ -15,7 +15,8 @@ subject. Nothing here names a person, an organisation or a client.
 - `questions.toml` and `.github/ISSUE_TEMPLATE/answer.yml` are the knowledge probe's, so the fixture is a
   whole instance to `harness/questions.py`. The form's repository is an example, never opened by a check.
 - `knowledge-tasks.md` and `editor/project.json` are the tool's output, checked in:
-  `tests/test_editor_tasks.py` holds them to what a run writes.
+  `tests/test_editor_tasks.py` holds them to what a run writes. Each question ends with its answer links, the
+  example form's URL once per verdict (task-0379).
 
 The subject has no capture, so this fixture shows open questions only. Captured answers, their reviews and a
 "nobody knows" are held on `tools/fixtures/knowledge_probe` by the same test.
