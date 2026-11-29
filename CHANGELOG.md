@@ -13,7 +13,7 @@ names that section with the version.
 0.10.1 is a patch release on the 0.10 contracts. It changes no exit code, report schema, MCP tool, prompt,
 `KG_*` setting, instance format or other contract in decision-0016 point 3's list, so an instance on 0.10.0
 upgrades without edits. It carries a new tool outside that list, `tools/editor_tasks.py`, with fixes and
-dependency pins. The maintainer ruled on 2026-11-29 ("(a) as advised") that such a tool may ship in a patch.
+dependency pins. The maintainer ruled on 2026-11-29 ("(a) as advised") that such a tool may ship in a patch (decision-0049).
 A change to anything on point 3's list stays a minor and restarts the freeze.
 
 Amendment A1's soak runs on unchanged: it started on 2026-11-28 with 0.10.0, and 1.0.0 comes no earlier than
