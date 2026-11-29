@@ -1,0 +1,88 @@
+# Questionnaire for ORG-0003 (J-F owner (the maintainer)): 6 of the 163 keys you own need an answer.
+# Subject jef_data_load, scenario D3, task codegen, generated 2026-11-29 from the gate's result.
+# For each item: write the value in `answer`, or set `nobody_knows = true` if no one can say.
+# Leave an item untouched to skip it. Fill [answered] with your handle (lower case, never your name) and the date.
+# A note must not identify you: no name, no role only you hold, no "as the author of ...". It is copied
+# beside your answer wherever the answer goes; nothing checks it but the person who reviews it.
+# Then: python harness/capture.py ingest <this file>
+#   (from an instance root: KG_SUBJECT=subjects/jef_data_load KG_REGISTER=register python "$KG_HOME"/harness/capture.py ingest <this file>)
+
+[questionnaire]
+subject = "jef_data_load"
+scenario = "D3"
+task = "codegen"
+owner = "ORG-0003"
+owner_name = "J-F owner (the maintainer)"
+generated_on = 2026-11-29
+keys_owned = 163
+open = 6
+
+[answered]
+from = ""
+on = ""
+
+# Asked by task codegen: the gate's finding on JDL-047|statement (proposed). If the documents changed since an earlier answer, an attestation finding of the gate, where it raises one, names the re-attestation.
+[[item]]
+key = "JDL-047|statement"
+level = "proposed"
+known = ["When a series is adjusted, each of open, high, low and close shall be set to its `*_raw` value divided by the row's factor (float32 division), and `cumulative_split_factor` shall be set to the factor. (proposed, extracted, requirements.json)"]
+declared_gaps = []
+question = "For JDL-047, what is the value of statement? Give it as the documents would state it."
+answer = ""
+nobody_knows = false
+note = ""
+
+# Asked by task codegen: the gate's finding on JDL-057|statement (proposed). If the documents changed since an earlier answer, an attestation finding of the gate, where it raises one, names the re-attestation.
+[[item]]
+key = "JDL-057|statement"
+level = "proposed"
+known = ["The market-data store shall keep each series under `{store}/marketdata/exchange={exchange tag}/symbol={symbol}/` with one Parquet file per calendar year of the UTC session date at `year={YYYY}/data.parquet` (snappy compression), and a lock file `.lock` in the symbol directory created on the first write. (proposed, extracted, requirements.json)"]
+declared_gaps = []
+question = "For JDL-057, what is the value of statement? Give it as the documents would state it."
+answer = ""
+nobody_knows = false
+note = ""
+
+# Asked by task codegen: the gate's finding on JDL-072|statement (proposed). If the documents changed since an earlier answer, an attestation finding of the gate, where it raises one, names the re-attestation.
+[[item]]
+key = "JDL-072|statement"
+level = "proposed"
+known = ["The exported Volume column shall be int32 when the series is non-empty and every volume is finite and integral, and float64 (values unchanged) otherwise - a single non-integral or NaN volume makes the whole column float64. (proposed, extracted, requirements.json)"]
+declared_gaps = []
+question = "For JDL-072, what is the value of statement? Give it as the documents would state it."
+answer = ""
+nobody_knows = false
+note = ""
+
+# Asked by task codegen: the gate's finding on JDL-075|statement (proposed). If the documents changed since an earlier answer, an attestation finding of the gate, where it raises one, names the re-attestation.
+[[item]]
+key = "JDL-075|statement"
+level = "proposed"
+known = ["When `export` writes its CSV, it shall write the frame with a header line and no index column, floats in shortest round-trip form (e.g. `19.849523544311523`, `100000.0`), int32 volumes as integers. (proposed, extracted, requirements.json)"]
+declared_gaps = []
+question = "For JDL-075, what is the value of statement? Give it as the documents would state it."
+answer = ""
+nobody_knows = false
+note = ""
+
+# Asked by task codegen: the gate's finding on JDL-137|statement (proposed). If the documents changed since an earlier answer, an attestation finding of the gate, where it raises one, names the re-attestation.
+[[item]]
+key = "JDL-137|statement"
+level = "proposed"
+known = ["`import-csv --csv F --symbol S [--exchange yahoo] --asset-type {crypto,etf,stock} [--currency USD] [--store data]` shall import per JDL-070 into `exchange/symbol` and print `{csv}: {rows} row(s) -> {store}/marketdata/exchange={exchange}/symbol={symbol}/ (price_basis=split_adjusted)` and exit 0; `--asset-type` is required. (proposed, extracted, requirements.json)"]
+declared_gaps = []
+question = "For JDL-137, what is the value of statement? Give it as the documents would state it."
+answer = ""
+nobody_knows = false
+note = ""
+
+# Asked by task codegen: the gate's finding on JDL-141|statement (proposed). If the documents changed since an earlier answer, an attestation finding of the gate, where it raises one, names the re-attestation.
+[[item]]
+key = "JDL-141|statement"
+level = "proposed"
+known = ["`load --symbol S [--store data] [--from D] [--to D] [--asset-type T] [--currency USD] [--base-url URL]` shall construct the EODHD collector first (a missing key fails with a traceback, exit 1), normalise S, resolve the declaration per JDL-142, fetch from `--from` or else the day after the latest stored session (whole history when empty) up to `--to`, store the bars in APPEND mode into exchange tag `eodhd` (stored rows win over incoming rows on equal timestamps, only the incoming bars' years are rewritten; raw basis: with the stored splits and EODHD volume raw-ization), re-adjust a raw series that received bars or already had rows, and print `{S as given}: {n incoming bars} bar(s) ingested -> {store}/marketdata/`. (proposed, extracted, requirements.json)"]
+declared_gaps = []
+question = "For JDL-141, what is the value of statement? Give it as the documents would state it."
+answer = ""
+nobody_knows = false
+note = ""
