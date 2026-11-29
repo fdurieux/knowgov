@@ -1172,9 +1172,9 @@ that has tasks and shows each task's guidance next to it. knowgov does not ship 
 need it only if you want this view.
 
 ```bash
-export KG_INSTANCE=<your-instance> KG_SUBJECTS=<your-instance>/subjects
-python "$KG_HOME"/tools/editor_tasks.py            # writes the two files into the instance
-python "$KG_HOME"/tools/editor_tasks.py --check    # writes nothing; exit 1 when a file is out of date
+export KG_SUBJECTS=/path/to/your/instance/subjects
+python tools/editor_tasks.py --instance /path/to/your/instance            # writes the two files into the instance
+python tools/editor_tasks.py --instance /path/to/your/instance --check    # writes nothing; exit 1 when a file is out of date
 ```
 
 In plain English: the first command reads the questionnaires your instance keeps (the folder
