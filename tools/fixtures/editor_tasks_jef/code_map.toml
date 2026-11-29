@@ -1,0 +1,17 @@
+# The fixture's code map (task-0377): two stand-in files named after the public rebuild's modules, each mapped
+# to the register module it stands for.
+format = 1
+
+[code]
+root = "code"
+include = ["**/*.py"]
+
+[[map]]
+glob = "jef/data/store.py"
+app = "APP-0008"
+note = "a stand-in for the rebuild's store module: a citation header only"
+
+[[map]]
+glob = "jef/data/cli.py"
+app = "APP-0005"
+note = "a stand-in for the rebuild's command line: a citation header only"

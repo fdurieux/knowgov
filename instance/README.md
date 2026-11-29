@@ -1163,6 +1163,56 @@ adds to the register for a link that rests on what a person said, with a review 
 months. The register's other required capture fields were there before: a link's `rationale`,
 an exception's `rationale` and expiry, and the decision record every approval names.
 
+### Showing questions and answers beside the code
+
+A questionnaire reaches a person as a list. `tools/editor_tasks.py` puts the same questions, and what
+colleagues already answered, where a developer works: beside the code file each one concerns. It writes
+two files for the maintainer's private VS Code guidance extension, an editor add-on that marks a file
+that has tasks and shows each task's guidance next to it. knowgov does not ship that extension, and you
+need it only if you want this view.
+
+```bash
+export KG_SUBJECTS=/path/to/your/instance/subjects
+python tools/editor_tasks.py --instance /path/to/your/instance            # writes the two files into the instance
+python tools/editor_tasks.py --instance /path/to/your/instance --check    # writes nothing; exit 1 when a file is out of date
+```
+
+In plain English: the first command reads the questionnaires your instance keeps (the folder
+`questions.toml` names), the captures and reviews of your subjects, and the citation headers of your
+code. It writes `knowledge-tasks.md`, a Markdown checklist with one task per key, and
+`editor/project.json`, which says which code file each task belongs to. The second command is for a
+pipeline: it tells you the files no longer match what the instance holds, without touching them.
+
+Each task is one of two kinds.
+
+- **An open question** names the key, the unit it is asked of, the question, what the store held when
+  it was asked, and the evidence file your instance generated for it, when there is one.
+- **A captured answer** gives each answer word for word, with the handle that gave it, the date, its
+  note and its capture file. It says whether a review approved it or it is still *proposed*. An answer
+  a review rejected is left out, and so is a "nobody knows" that a review has closed; the tool counts
+  both.
+
+A task lands on a code file only when that file's header cites the task's key, with the
+`knowgov-keys:` line described under *Hand-written code: citing the keys it rests on*. The tool never
+guesses a file. A key that no file cites is still written as a task, so a developer can find it in the
+list, and it is named in the file's summary and in what the command prints.
+
+To point the extension at the files:
+
+1. Decide which folder developers open in the editor. Pass it as `--out` when it is not the instance.
+2. Write the project file where the extension looks for it, with `--project <path>`, relative to that
+   folder. The extension's own documentation names the path; the default here is a neutral one.
+3. When your code lies outside that folder, say how the folder sees the code root with
+   `--code-prefix <path>` (`.` when the folder is the code root itself).
+4. Run the command again whenever questions go out or answers come in. Commit the two files or
+   generate them in the pipeline, as you prefer; `--check` holds a committed copy current.
+
+Three things to know. The two files are rewritten on every run, so nobody edits them, and the tool
+refuses to overwrite a file of that name that it did not write. The view is for reading: a person
+still answers through the form (*Questions and the answer form*, below), and nothing typed in the
+editor reaches knowgov. And the extension reads at most 200 task-to-file rows and 2,000 tasks, so the
+tool refuses a larger output and asks you to narrow `KG_SUBJECTS`.
+
 ## Sizing the Neo4j heap
 
 On Neo4j, a load runs as one transaction: everything it writes, and everything it deletes when it

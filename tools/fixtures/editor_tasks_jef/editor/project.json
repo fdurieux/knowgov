@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "backlog": "knowledge-tasks.md",
+  "topics": [
+    {
+      "task": "KQ-62063827",
+      "file": "code/jef/data/store.py",
+      "symbols": [],
+      "skills": []
+    },
+    {
+      "task": "KQ-24819864",
+      "file": "code/jef/data/store.py",
+      "symbols": [],
+      "skills": []
+    },
+    {
+      "task": "KQ-38748189",
+      "file": "code/jef/data/cli.py",
+      "symbols": [],
+      "skills": []
+    },
+    {
+      "task": "KQ-57236468",
+      "file": "code/jef/data/cli.py",
+      "symbols": [],
+      "skills": []
+    },
+    {
+      "task": "KQ-27312017",
+      "file": "code/jef/data/cli.py",
+      "symbols": [],
+      "skills": []
+    }
+  ]
+}
