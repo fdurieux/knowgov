@@ -16,7 +16,7 @@ HARNESS = ROOT / ".github" / "workflows" / "harness.yml"
 OLD_STEPS = [
     'actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1',
     'actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e',
-    'pip install "pumllint==0.35.0" "pyyaml==6.0.3" "rdflib==7.6.',
+    'pip install "pumllint==0.35.0" "pyyaml==6.0.4" "rdflib==7.6.',
     'The stdlib suite with the pins, the tests resting on rdflib run here and a skip of one fails (task-0141.01)',
     'S1 to S7 on the in-memory store match the record',
     'The J-F data-load subject, C and D1 to D5, matches its record (D1 skipped across store kinds)',
