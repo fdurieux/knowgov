@@ -245,16 +245,16 @@ def test_the_command_exits_2_in_one_line_when_it_cannot_run():
 
 
 def test_an_output_over_what_the_extension_reads_is_refused():
-    old = editor_tasks.MAX_TOPICS
-    editor_tasks.MAX_TOPICS = 4
+    old = editor_tasks.LIMITS["0.5"]
+    editor_tasks.LIMITS["0.5"] = (2000, 4, 512 * 1024, 512 * 1024)
     try:
         _jef()
     except editor_tasks.CannotRun as e:
-        assert "5 task-to-file mappings, over the 4 the extension reads" in str(e), e
+        assert "5 task-to-file mappings, over the 4 the extension's 0.5 reads" in str(e), e
     else:
         raise AssertionError("five mappings passed a limit of four")
     finally:
-        editor_tasks.MAX_TOPICS = old
+        editor_tasks.LIMITS["0.5"] = old
 
 
 def test_a_task_number_follows_the_subject_and_key_alone():
@@ -396,3 +396,114 @@ def test_owner_keeps_one_units_questionnaires():
     assert len(asked) == 1 and "owner unit ORG-0001" in asked[0] and "**Key:** rate|rounding," in asked[0]
     assert rep["answers"] == 2   # the captured answers are not the unit's questionnaires: all are still shown
     assert _with(PROBE, PROBE_SUBJECT, owner="ORG-9999")["questions"] == 0
+
+
+# ---- task-0380: the extension's version sets the bounds
+
+
+def _many(td: str, n: int) -> tuple[Path, Path]:
+    """The probe with a questionnaire of ``n`` more questions and one code file whose header cites them all."""
+    inst, subject = _probe_copy(td)
+    keys = [f"bulk|k{i:03d}" for i in range(n)]
+    items = "".join(f'[[item]]\nkey = "{k}"\nlevel = "absent"\nknown = []\ndeclared_gaps = []\nquestion = "What is {k}?"\n'
+                    'answer = ""\nnobody_knows = false\nnote = ""\n\n' for k in keys)
+    (inst / "questions" / "questionnaire-knowledge_probe-S0-ORG-0004.toml").write_text(
+        '[questionnaire]\nsubject = "knowledge_probe"\nscenario = "S0"\ntask = "codegen"\nowner = "ORG-0004"\n'
+        f'generated_on = 2026-11-04\nkeys_owned = {n}\nopen = {n}\n\n[answered]\nfrom = ""\non = ""\n\n{items}', encoding="utf-8")
+    (inst / "code" / "bulk.py").write_text("# knowgov-keys: " + ", ".join(keys) + "\n", encoding="utf-8")
+    return inst, subject
+
+
+def test_the_bounds_are_the_extensions_by_version():
+    assert editor_tasks.LIMITS == {"0.4": (2000, 200, 512 * 1024, 64 * 1024), "0.5": (2000, 2000, 512 * 1024, 512 * 1024)}
+    assert editor_tasks.EXTENSION == "0.5"
+    with _Env(JEF_SUBJECT, JEF):   # under both versions' bounds: the same files
+        new = editor_tasks.build(str(JEF), JEF.resolve(), B, P, None)
+        old = editor_tasks.build(str(JEF), JEF.resolve(), B, P, None, extension="0.4")
+    assert new["files"] == old["files"]
+
+
+class _Limits:
+    """The two versions' bounds scaled down for a test: the comparison is the tool's own, so a small instance proves the
+    boundary; ``test_the_bounds_are_the_extensions_by_version`` holds the real numbers."""
+
+    def __init__(self, old: tuple, new: tuple):
+        self.set = {"0.4": old, "0.5": new}
+
+    def __enter__(self):
+        self.kept = dict(editor_tasks.LIMITS)
+        editor_tasks.LIMITS.update(self.set)
+
+    def __exit__(self, *exc):
+        editor_tasks.LIMITS.clear()
+        editor_tasks.LIMITS.update(self.kept)
+
+
+BIG = 10 ** 9
+
+
+def test_one_mapping_past_the_0_4_bound_is_refused_naming_0_5_and_written_for_0_5():
+    with tempfile.TemporaryDirectory() as td, _Limits((BIG, 20, BIG, BIG), (BIG, 200, BIG, BIG)):
+        inst, subject = _many(td, 19)   # with the probe's own two: 21 task-to-file mappings, one past 20
+        with _Env(subject, inst):
+            rep = editor_tasks.build(str(inst), inst.resolve(), B, P, None)
+            assert rep["topics"] == 21 and len(json.loads(rep["files"][P])["topics"]) == 21
+            try:
+                editor_tasks.build(str(inst), inst.resolve(), B, P, None, extension="0.4")
+            except editor_tasks.CannotRun as e:
+                assert "21 task-to-file mappings, over the 20 the extension's 0.4 reads" in str(e), e
+                assert "--extension 0.5" in str(e) and "bytes" not in str(e), e
+            else:
+                raise AssertionError("21 mappings passed a 0.4 bound of 20")
+            before = _tree(inst)
+            with contextlib.redirect_stdout(io.StringIO()):
+                assert editor_tasks.main(["--extension", "0.5"]) == 0
+            assert {B, P} <= set(_tree(inst)) and set(_tree(inst)) - set(before) == {B, P}
+            (inst / B).unlink()
+            (inst / P).unlink()
+            try:   # refused: exit 2 through cli_exit is the CannotRun main raises, and nothing is written
+                with contextlib.redirect_stdout(io.StringIO()):
+                    editor_tasks.main(["--extension", "0.4"])
+            except editor_tasks.CannotRun as e:
+                assert "over the 20 the extension's 0.4 reads" in str(e), e
+            else:
+                raise AssertionError("the command wrote an output over the 0.4 bound")
+            assert not (inst / B).exists() and not (inst / P).exists()
+
+
+def test_the_bound_itself_passes_both_versions_and_an_unknown_version_is_refused():
+    with tempfile.TemporaryDirectory() as td, _Limits((BIG, 20, BIG, BIG), (BIG, 200, BIG, BIG)):
+        inst, subject = _many(td, 18)
+        with _Env(subject, inst):
+            assert editor_tasks.build(str(inst), inst.resolve(), B, P, None, extension="0.4")["topics"] == 20
+            assert editor_tasks.build(str(inst), inst.resolve(), B, P, None, extension="0.5")["topics"] == 20
+            try:
+                editor_tasks.build(str(inst), inst.resolve(), B, P, None, extension="0.3")
+            except editor_tasks.CannotRun as e:
+                assert "--extension '0.3': one of 0.4, 0.5" in str(e), e
+            else:
+                raise AssertionError("an unknown version passed")
+
+
+def test_a_project_file_one_byte_past_the_0_4_bound_is_refused_and_within_0_5():
+    with tempfile.TemporaryDirectory() as td:
+        inst, subject = _many(td, 10)
+        with _Env(subject, inst):
+            size = len(editor_tasks.build(str(inst), inst.resolve(), B, P, None)["files"][P].encode("utf-8"))
+            with _Limits((BIG, BIG, BIG, size), (BIG, BIG, BIG, size)):   # exactly at the bound: both accept
+                assert editor_tasks.build(str(inst), inst.resolve(), B, P, None, extension="0.4")["topics"] == 12
+            with _Limits((BIG, BIG, BIG, size - 1), (BIG, BIG, BIG, size)):   # one byte past 0.4's, at 0.5's
+                assert editor_tasks.build(str(inst), inst.resolve(), B, P, None, extension="0.5")["topics"] == 12
+                try:
+                    editor_tasks.build(str(inst), inst.resolve(), B, P, None, extension="0.4")
+                except editor_tasks.CannotRun as e:
+                    assert f"{size} bytes of project file, over the {size - 1} the extension's 0.4 reads" in str(e), e
+                    assert "--extension 0.5" in str(e), e
+                else:
+                    raise AssertionError("a project file one byte past the 0.4 bound passed")
+
+
+def test_the_command_exits_2_for_a_version_it_does_not_know():
+    p = subprocess.run([sys.executable, str(ROOT / "tools" / "editor_tasks.py"), "--instance", str(PROBE), "--extension", "0.3"],
+                       cwd=ROOT, capture_output=True, text=True, timeout=120)
+    assert p.returncode == 2 and "--extension" in p.stderr, p.stdout + p.stderr

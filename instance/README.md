@@ -1226,8 +1226,12 @@ To point the extension at the files:
 Three things to know. The two files are rewritten on every run, so nobody edits them, and the tool
 refuses to overwrite a file of that name that it did not write. A person still answers through the
 form (*Questions and the answer form*, below), by one of the task's links, and nothing typed in the
-editor reaches knowgov. And the extension reads at most 200 task-to-file rows and 2,000 tasks, so the
-tool refuses a larger output and asks you to narrow `KG_SUBJECTS`.
+editor reaches knowgov. And the extension refuses a file that is too large, whole, so the tool refuses
+to write one. How large depends on the extension's version, which you name with `--extension`. For
+0.5, the default, that is 2,000 tasks, 2,000 task-to-file rows, a task file of 512 KiB and a project
+file of 512 KiB. For 0.4, `--extension 0.4`, it is 200 task-to-file rows and a project file of 64 KiB,
+the rest the same; a questionnaire of a hundred questions placed by evidence can pass 200 rows. A
+refusal names each bound passed; narrow the run with `--owner`, a higher `--min-cites` or `KG_SUBJECTS`.
 
 ## Sizing the Neo4j heap
 
