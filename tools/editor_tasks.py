@@ -2,7 +2,8 @@
 project file for the maintainer's private VS Code guidance extension, written from an instance's files.
 
     python tools/editor_tasks.py [--instance DIR] [--out DIR] [--backlog REL] [--project REL] [--code-prefix P]
-                                 [--place-by headers,evidence] [--min-cites N] [--owner UNIT] [--check]
+                                 [--place-by headers,evidence] [--min-cites N] [--owner UNIT]
+                                 [--extension 0.4|0.5] [--check]
 
 The extension reads two files in the folder a developer opens: a Markdown task file, one checklist item per task
 with indented guidance under it, and a JSON project file naming that task file and, per task, the code file it
@@ -50,6 +51,11 @@ outside ``--out``, ``--code-prefix`` names it as that folder sees it (``.`` when
 
 Deterministic: the same files give the same bytes; no date and no clock is read. ``--check`` writes nothing and
 compares: exit 0 when both files are as this run would write them, exit 1 naming each that differs or is missing.
+The extension refuses a file over its bounds whole, and the bounds moved with its version, so the output is
+written for one: ``--extension 0.5`` (the default) allows 2,000 tasks, 2,000 task-to-file mappings, a task file
+of 512 KiB and a project file of 512 KiB; ``--extension 0.4`` allows 200 mappings and a project file of 64 KiB,
+the rest the same. An output over a bound is refused, exit 2, naming each bound passed.
+
 A task file this tool did not write is never overwritten (its first line is the marker). Exit 2: cannot run (no
 instance, no ``questions.toml``, a file that does not parse, an output over what the extension reads).
 Standard library only.
@@ -75,8 +81,11 @@ PROJECT = "editor/project.json"
 QUESTIONS, ANSWERS = "Open questions", "Captured answers"
 SOURCES = ("headers", "evidence")   # what may place a task on a code file; --place-by
 PATH_TOKEN = re.compile(r"[A-Za-z0-9_.~+/-]+")
-# What the extension reads, as of its 0.4.0: an output over one of these is refused by it, so it is refused here.
-MAX_TASKS, MAX_TOPICS, MAX_BACKLOG, MAX_PROJECT = 2000, 200, 512 * 1024, 64 * 1024
+# What the extension reads, by its version (--extension): tasks, task-to-file mappings, bytes of task file, bytes of
+# project file. It refuses a file over one of these whole, so an output over one is refused here.
+LIMITS = {"0.4": (2000, 200, 512 * 1024, 64 * 1024),
+          "0.5": (2000, 2000, 512 * 1024, 512 * 1024)}
+EXTENSION = "0.5"
 
 
 class CannotRun(Exception):
@@ -453,17 +462,22 @@ def _backlog_text(got: dict, left: dict, min_cites: int | None) -> str:
     return "\n".join(text) + "\n"
 
 
-def _within_limits(n_tasks: int, n_topics: int, backlog_text: str, project_text: str) -> None:
-    over = [f"{n} {what}, over the {limit} the extension reads" for n, what, limit in (
-        (n_tasks, "tasks", MAX_TASKS), (n_topics, "task-to-file mappings", MAX_TOPICS),
-        (len(backlog_text.encode("utf-8")), "bytes of task file", MAX_BACKLOG),
-        (len(project_text.encode("utf-8")), "bytes of project file", MAX_PROJECT)) if n > limit]
+def _within_limits(n_tasks: int, n_topics: int, backlog_text: str, project_text: str, extension: str) -> None:
+    if extension not in LIMITS:
+        raise CannotRun(f"--extension {extension!r}: one of {', '.join(LIMITS)}")
+    sizes = (n_tasks, n_topics, len(backlog_text.encode("utf-8")), len(project_text.encode("utf-8")))
+    names = ("tasks", "task-to-file mappings", "bytes of task file", "bytes of project file")
+    over = [f"{n} {what}, over the {limit} the extension's {extension} reads"
+            for n, what, limit in zip(sizes, names, LIMITS[extension]) if n > limit]
     if over:
-        raise CannotRun("; ".join(over) + ": narrow KG_SUBJECTS, or the questionnaires the instance keeps")
+        newer = [v for v in LIMITS if v > extension and all(n <= limit for n, limit in zip(sizes, LIMITS[v]))]
+        raise CannotRun("; ".join(over) + ": narrow with --owner, a higher --min-cites or KG_SUBJECTS"
+                        + (f", or write for the extension's {newer[0]} with --extension {newer[0]}" if newer else ""))
 
 
 def build(instance: str | None, out: Path, backlog: str, project: str, code_prefix: str | None,
-          place_by: tuple[str, ...] = ("headers",), min_cites: int = 1, owner: str | None = None) -> dict:
+          place_by: tuple[str, ...] = ("headers",), min_cites: int = 1, owner: str | None = None,
+          extension: str = EXTENSION) -> dict:
     """The two files' text and the run's summary; nothing is written."""
     import questions
     import subject_ids
@@ -488,7 +502,7 @@ def build(instance: str | None, out: Path, backlog: str, project: str, code_pref
     n_q, n_a = len(got["sections"][QUESTIONS]), len(got["sections"][ANSWERS])
     backlog_text = _backlog_text(got, left, min_cites if by_evidence else None)
     project_text = json.dumps({"version": 1, "backlog": backlog, "topics": got["topics"]}, indent=2, ensure_ascii=False) + "\n"
-    _within_limits(n_q + n_a, len(got["topics"]), backlog_text, project_text)
+    _within_limits(n_q + n_a, len(got["topics"]), backlog_text, project_text, extension)
     return {"files": {backlog: backlog_text, project: project_text}, "backlog": backlog, "project": project,
             "questions": n_q, "answers": n_a, "topics": len(got["topics"]), "code_files": len({t["file"] for t in got["topics"]}),
             "uncited": got["uncited"], "unwritten": got["unwritten"], "left": left, "skipped": skipped, "notes": notes,
@@ -550,6 +564,8 @@ def main(argv: list[str] | None = None) -> int:
                     "(a file's knowgov-keys header cites the key) and evidence (the key's evidence file names the file); default headers")
     ap.add_argument("--min-cites", type=int, default=1, help="with evidence: how many times the evidence must name a file (default 1)")
     ap.add_argument("--owner", help="only the questionnaires of this owner unit")
+    ap.add_argument("--extension", choices=sorted(LIMITS), default=EXTENSION, help="the extension's version the files are written "
+                    f"for, which sets how large they may be (default {EXTENSION})")
     ap.add_argument("--check", action="store_true", help="write nothing; exit 1 when a file differs or is missing")
     a = ap.parse_args(argv)
     instance = a.instance or os.environ.get("KG_INSTANCE")
@@ -557,7 +573,7 @@ def main(argv: list[str] | None = None) -> int:
         raise CannotRun("no instance configured (KG_INSTANCE or --instance)")
     out = (a.out or Path(instance)).resolve()
     place_by = tuple(s.strip() for s in a.place_by.split(",") if s.strip())
-    rep = build(instance, out, a.backlog, a.project, a.code_prefix, place_by, a.min_cites, a.owner)
+    rep = build(instance, out, a.backlog, a.project, a.code_prefix, place_by, a.min_cites, a.owner, a.extension)
     print(render(rep))
     if a.check:
         bad = differing(rep, out)
