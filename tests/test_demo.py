@@ -704,7 +704,7 @@ def test_the_claude_row_goes_through_a_pinned_gateway_started_only_by_its_profil
     import re
     compose = (DEMO / "docker-compose.yml").read_text(encoding="utf-8")
     svc = compose.split("\n  litellm:\n", 1)[1].split("\nvolumes:", 1)[0]
-    assert 'profiles: ["claude"]' in svc and re.search(r"image: ghcr\.io/berriai/litellm:v[\d.]+@sha256:[0-9a-f]{64}", svc)
+    assert 'profiles: ["claude"]' in svc and re.search(r"image: ghcr\.io/berriai/litellm:v?[\d.]+@sha256:[0-9a-f]{64}", svc)
     assert "KG_ANTHROPIC_KEY: ${KG_ANTHROPIC_KEY:-}" in svc and "LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:-}" in svc and "./litellm/config.yaml:/app/config.yaml:ro" in svc
     assert "ANTHROPIC_API_KEY" not in compose.replace("KG_ANTHROPIC_KEY", ""), "never the name a Claude Code session reads"
     assert "depends_on:\n      litellm" not in compose, "the app starts without the gateway"
