@@ -5,7 +5,7 @@ title: >-
   top-right
 type: specification
 created_date: '2026-11-03T22:44:00Z'
-updated_date: '2026-11-06T11:30:00Z'
+updated_date: '2026-12-08T23:01:24Z'
 tags:
   - brief
   - positioning
@@ -68,6 +68,8 @@ No analyst sizes the category. Adjacent, scopes incompatible, context only: EA t
 **Serviceable, own arithmetic:** 7,500–15,000 EA-tool customers × 25–35 % regulated with AI delivery at scale × €40–120k a year ≈ €0.1–0.5 bn; at Gemini's 5 % attach rate €15–90 m. Read as €15 m to €0.5 bn. **Obtainable, three years:** 3–8 instances × €60–150k ≈ €0.2–1.2 m a year, services-led through an integrator or design partner only (both reviewers).
 
 *2026-11-05, from doc-0019 (C4).* Adjacent category, not scored and not added to §1's field: GraphRAG, an LLM answering from a knowledge graph built out of documents (Neo4j's llm-graph-builder; Barry et al., GenAIK 2025, BNP Paribas IT Group with Lingua Custodia and Neo4j, FinanceBench and DORA against FFIEC). Demand signal: a regulated organisation's IT group publishing GraphRAG on Neo4j, the buyer m-8 targets. It scores whether an answer is faithful to its retrieved context, by an LLM judge; it has no statement status and no score for an abstention. Line beside the Verdict's: *GraphRAG makes an answer faithful to its graph; knowgov says whether the graph may be built on.* No score moves.
+
+*2026-12-08, from the assessment of 2026-11-30.* Neighbour one layer down, not scored and not added to §1's field: Geneseed (MIT), a generator of coding-agent configuration (rules, hooks, loops, factories) for five hosts, governs how an agent behaves in a session, where knowgov governs what an agent may build on; knowgov learns from it, builds nothing on it and copies nothing from it. No score moves.
 
 ## 5. External review
 
