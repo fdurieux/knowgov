@@ -10,6 +10,7 @@ names that section with the version.
 
 ## Unreleased
 
+- The compose file's model proxy, `litellm`, moves to `ghcr.io/berriai/litellm:1.112.0`, pinned by its digest (Dependabot; v1.111.0 before). Upstream dropped the leading `v` from its tag, so the pin test now accepts the tag with or without it.
 - The published compose file runs the v0.10.1 release: `app` and `worker` pin `ghcr.io/fdurieux/knowgov:v0.10.1` by its index digest (`sha256:bf6570fe…`), where they ran v0.10.0.
 - `tools/editor_tasks.py` writes for a named version of the private editor extension, `--extension 0.4|0.5`, default 0.5. The extension's 0.5 reads up to 2,000 task-to-file rows and a project file of 512 KiB, where 0.4 read 200 rows and 64 KiB; an instance still on 0.4 passes `--extension 0.4`. An output over a bound is refused with each bound it passed, and names the newer version when that one would take it (task-0380).
 
