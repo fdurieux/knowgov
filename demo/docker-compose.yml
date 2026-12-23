@@ -173,7 +173,7 @@ services:
   # profile: `docker compose --profile claude up -d --build --wait`; without it, nothing here runs.
   litellm:
     profiles: ["claude"]
-    image: ghcr.io/berriai/litellm:1.112.0@sha256:7e26f198655a9c3f5e920a3de3f99cb6a12d8e9ace2fa6259a95909f1f208dcd
+    image: ghcr.io/berriai/litellm:1.115.0@sha256:985c86adab944dc7d8dc88ff8a1b8d325c221b196c965ab1747f29eb5a33fc07
     command: ["--config", "/app/config.yaml", "--port", "4000"]
     environment:
       KG_ANTHROPIC_KEY: ${KG_ANTHROPIC_KEY:-}       # your Anthropic key, read by name in litellm/config.yaml
