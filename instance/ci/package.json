@@ -7,6 +7,6 @@
     "bpmnlint": "12.2.0",
     "dmnlint": "2.0.0",
     "gplint": "2.6.2",
-    "markdownlint-cli2": "0.24.2"
+    "markdownlint-cli2": "0.25.0"
   }
 }
